@@ -47,6 +47,33 @@ contract-intel-chatbot/
 ├── .env # API keys (not in GitHub)
 └── documents/ # Your PDF files
 
+## 🏗️ Architecture
+
+```
+User uploads PDF
+      ↓
+PyPDF Loader — reads all pages from PDF
+      ↓
+RecursiveCharacterTextSplitter — splits into 400 char chunks (50 char overlap)
+      ↓
+Tokenization — text converted to tokens
+      ↓
+HuggingFace Embeddings (all-MiniLM-L6-v2) — tokens → vectors [0.23, -0.87, ...]
+      ↓
+FAISS Vector Store — all vectors saved locally (semantic database)
+      ↓
+User asks question
+      ↓
+Question tokenized → embedded (same model) → similarity search in FAISS
+      ↓
+Top 3 most relevant chunks retrieved (cosine similarity)
+      ↓
+Groq LLM (GPT-OSS-20B) — chunks + question + chat history → generates answer
+      ↓
+Answer + Source page references displayed in Streamlit UI
+```
+
+**Ctrl+S** save karo!
 
 ## 👤 Author
 Jinesh Kumar Jain — MSc Data Analytics | Berlin, Germany
