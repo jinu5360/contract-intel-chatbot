@@ -49,7 +49,6 @@ contract-intel-chatbot/
 
 ## 🏗️ Architecture
 
-```
 User uploads PDF
       ↓
 PyPDF Loader — reads all pages from PDF
@@ -71,9 +70,6 @@ Top 3 most relevant chunks retrieved (cosine similarity)
 Groq LLM (GPT-OSS-20B) — chunks + question + chat history → generates answer
       ↓
 Answer + Source page references displayed in Streamlit UI
-```
-
-**Ctrl+S** save karo!
 
 ## 👤 Author
 Jinesh Kumar Jain — MSc Data Analytics | Berlin, Germany
